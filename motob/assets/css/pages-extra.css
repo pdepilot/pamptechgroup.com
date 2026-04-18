@@ -1,0 +1,196 @@
+﻿/* Pamtech inner pages — load after style.css; use with <body class="page-pamtech"> */
+
+body.page-pamtech {
+  background: linear-gradient(180deg, #f7f7f7 0%, #ffffff 24%);
+}
+
+body.page-pamtech .site-breadcrumb {
+  position: relative;
+  overflow: hidden;
+}
+
+body.page-pamtech .site-breadcrumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(var(--theme-rgb), 0.32) 0%,
+    rgba(1, 6, 15, 0.55) 42%,
+    rgba(var(--theme-rgb), 0.22) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+body.page-pamtech .site-breadcrumb .container {
+  position: relative;
+  z-index: 1;
+}
+
+body.page-pamtech .site-breadcrumb .breadcrumb-title {
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+body.page-pamtech .site-breadcrumb .breadcrumb-menu {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 10px 22px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+body.page-pamtech .car-sidebar .car-widget {
+  border-radius: 14px;
+  transition: var(--transition2);
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--border-info-color2);
+}
+
+body.page-pamtech .car-sidebar .car-widget:hover {
+  box-shadow: var(--box-shadow2);
+}
+
+body.page-pamtech .car-area .car-item {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: var(--transition2);
+  box-shadow: var(--box-shadow);
+}
+
+body.page-pamtech .car-area .car-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--box-shadow2);
+}
+
+body.page-pamtech .car-area.list .car-item {
+  border: 1px solid var(--border-info-color2);
+}
+
+body.page-pamtech .car-sort,
+body.page-pamtech .car-sort-box {
+  border-radius: 12px;
+  border: 1px solid var(--border-info-color2);
+  box-shadow: var(--box-shadow);
+}
+
+body.page-pamtech .team-item,
+body.page-pamtech .dealer-item {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: var(--transition2);
+  box-shadow: var(--box-shadow);
+}
+
+body.page-pamtech .team-item:hover,
+body.page-pamtech .dealer-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--box-shadow2);
+}
+
+body.page-pamtech .blog-item,
+body.page-pamtech .blog-item-wrap {
+  border-radius: 14px;
+  transition: var(--transition2);
+}
+
+body.page-pamtech .blog-item:hover {
+  box-shadow: var(--box-shadow2);
+}
+
+body.page-pamtech .brand-item {
+  border-radius: 12px;
+  transition: var(--transition2);
+}
+
+body.page-pamtech .brand-item:hover {
+  background: rgba(var(--theme-rgb), 0.05);
+}
+
+body.page-pamtech .shop-item,
+body.page-pamtech .shop-item-single {
+  border-radius: 14px;
+  transition: var(--transition2);
+}
+
+body.page-pamtech .shop-item:hover {
+  box-shadow: var(--box-shadow2);
+}
+
+body.page-pamtech .pricing-item {
+  border-radius: 14px;
+  transition: var(--transition2);
+}
+
+body.page-pamtech .faq-area .accordion-item {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.page-pamtech .login-area .login-form,
+body.page-pamtech .register-area .register-form {
+  border-radius: 16px;
+  box-shadow: var(--box-shadow), 0 24px 48px rgba(17, 17, 17, 0.06);
+  border: 1px solid var(--border-info-color2);
+}
+
+body.page-pamtech .contact-area .contact-content,
+body.page-pamtech .contact-map .contact-map-content {
+  border-radius: 14px;
+  transition: var(--transition2);
+}
+
+body.page-pamtech .service-item {
+  border-radius: 14px;
+  transition: var(--transition2);
+}
+
+body.page-pamtech .service-item:hover {
+  box-shadow: var(--box-shadow2);
+}
+
+body.page-pamtech .pagination .page-link {
+  transition: var(--transition2);
+}
+
+body.page-pamtech .pagination .page-link:hover {
+  transform: translateY(-2px);
+}
+
+body.page-pamtech .car-item-single .car-single-widget,
+body.page-pamtech .car-key-item {
+  border-radius: 12px;
+  transition: var(--transition2);
+}
+
+body.page-pamtech .car-key-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--box-shadow);
+}
+
+body.page-pamtech .compare-table table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.page-pamtech .dashboard-content .dashboard-widget {
+  border-radius: 14px;
+  transition: var(--transition2);
+}
+
+body.page-pamtech .add-listing-form .form-group .form-control,
+body.page-pamtech .profile-form .form-control {
+  border-radius: 10px;
+}
+
+@media (max-width: 991px) {
+  body.page-pamtech .site-breadcrumb .breadcrumb-menu {
+    border-radius: 12px;
+  }
+}
