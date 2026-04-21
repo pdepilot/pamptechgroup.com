@@ -427,6 +427,163 @@
         letter-spacing: -0.02em;
       }
 
+      /* Dual search hub — auto parts & real estate */
+      body.home-3 .pamtech-search-hub {
+        position: relative;
+        margin-top: -3.5rem;
+        z-index: 5;
+      }
+
+      body.home-3 .pamtech-search-hub__surface {
+        position: relative;
+        padding: 1.75rem 1.75rem 1.65rem;
+        border-radius: 18px;
+        background: linear-gradient(
+          145deg,
+          #ffffff 0%,
+          #fafbfd 48%,
+          #f4f7fb 100%
+        );
+        border: 1px solid rgba(var(--theme-rgb), 0.12);
+        box-shadow:
+          0 4px 0 rgba(var(--theme-rgb), 0.06),
+          0 28px 56px rgba(17, 17, 17, 0.07);
+        overflow: hidden;
+      }
+
+      body.home-3 .pamtech-search-hub__surface::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--theme-color) 0%,
+          rgba(var(--btn-accent-rgb), 0.85) 50%,
+          var(--theme-color) 100%
+        );
+        opacity: 0.95;
+      }
+
+      body.home-3 .pamtech-search-hub__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--theme-color);
+        margin-bottom: 0.4rem;
+      }
+
+      body.home-3 .pamtech-search-hub__eyebrow i {
+        font-size: 1rem;
+        opacity: 0.85;
+      }
+
+      body.home-3 .pamtech-search-hub__heading {
+        font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+        font-weight: 800;
+        color: var(--color-dark);
+        line-height: 1.25;
+      }
+
+      body.home-3 .pamtech-search-hub__switch {
+        display: flex;
+        width: 100%;
+        max-width: 420px;
+        margin-left: auto;
+        padding: 5px;
+        border-radius: 999px;
+        background: rgba(var(--theme-rgb), 0.07);
+        border: 1px solid rgba(var(--theme-rgb), 0.12);
+        gap: 4px;
+      }
+
+      body.home-3 .pamtech-search-hub__switch .nav-link {
+        flex: 1;
+        text-align: center;
+        border-radius: 999px !important;
+        border: none !important;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: var(--color-dark) !important;
+        background: transparent;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      body.home-3 .pamtech-search-hub__switch .nav-link:hover {
+        background: rgba(255, 255, 255, 0.65);
+      }
+
+      body.home-3 .pamtech-search-hub__switch .nav-link.active {
+        color: #fff !important;
+        background: linear-gradient(
+          135deg,
+          var(--theme-color) 0%,
+          #0a2d5c 100%
+        ) !important;
+        box-shadow: 0 8px 22px rgba(var(--theme-rgb), 0.28);
+      }
+
+      body.home-3 .pamtech-search-hub__form .form-group label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--color-dark);
+        margin-bottom: 0.4rem;
+      }
+
+      body.home-3 .pamtech-search-hub__form .form-control,
+      body.home-3 .pamtech-search-hub__form .form-select {
+        border-radius: 10px;
+        border-color: var(--border-info-color2);
+        min-height: 46px;
+        font-size: 0.9rem;
+      }
+
+      body.home-3 .pamtech-search-hub__form .form-control:focus,
+      body.home-3 .pamtech-search-hub__form .form-select:focus {
+        border-color: rgba(var(--theme-rgb), 0.45);
+        box-shadow: 0 0 0 3px rgba(var(--theme-rgb), 0.12);
+      }
+
+      body.home-3 .pamtech-search-hub__submit {
+        width: 100%;
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      body.home-3 .pamtech-search-hub__hint {
+        font-size: 0.75rem;
+        color: var(--body-text-color);
+        opacity: 0.75;
+        margin-top: 0.85rem;
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 991px) {
+        body.home-3 .pamtech-search-hub {
+          margin-top: -2rem;
+        }
+
+        body.home-3 .pamtech-search-hub__switch {
+          margin-left: 0;
+          margin-top: 0.5rem;
+          max-width: none;
+        }
+      }
+
       /* About showcase — premium layout (home 03) */
       body.home-3 .about-showcase {
         position: relative;
@@ -785,15 +942,979 @@
         background: rgba(var(--theme-rgb), 0.05);
       }
 
-      body.home-3 .dealer-item {
-        border-radius: 14px;
-        transition: var(--transition2);
-        box-shadow: var(--box-shadow);
+      body.home-3 .pamtech-brand-marquee {
+        overflow: hidden;
+        margin-top: 0.5rem;
+        padding: 6px 0 4px;
       }
 
-      body.home-3 .dealer-item:hover {
-        transform: translateY(-6px);
+      body.home-3 .pamtech-brand-marquee__track {
+        display: flex;
+        width: max-content;
+        animation: pamtechBrandMarquee 46s linear infinite;
+      }
+
+      body.home-3 .pamtech-brand-marquee__track:hover {
+        animation-play-state: paused;
+      }
+
+      body.home-3 .pamtech-brand-marquee__sequence {
+        display: flex;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 0 0.5rem;
+      }
+
+      body.home-3 .pamtech-brand-marquee__sequence .brand-item {
+        flex: 0 0 auto;
+        width: 152px;
+        max-width: 42vw;
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      body.home-3 .pamtech-brand-marquee__sequence .brand-item h5 {
+        margin-bottom: 0;
+      }
+
+      body.home-3
+        .pamtech-brand-marquee__sequence[aria-hidden="true"]
+        .brand-item {
+        pointer-events: none;
+      }
+
+      @keyframes pamtechBrandMarquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body.home-3 .pamtech-brand-marquee__track {
+          animation: none;
+          flex-wrap: wrap;
+          justify-content: center;
+          width: 100%;
+          max-width: 100%;
+        }
+        body.home-3
+          .pamtech-brand-marquee__sequence[aria-hidden="true"] {
+          display: none;
+        }
+        body.home-3 .pamtech-brand-marquee__sequence {
+          flex-wrap: wrap;
+          justify-content: center;
+          row-gap: 1rem;
+        }
+      }
+
+      /* Featured properties (real estate) */
+      body.home-3 .pamtech-featured-properties {
+        position: relative;
+      }
+
+      body.home-3 .pamtech-property-card {
+        height: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--color-white);
+        box-shadow: var(--box-shadow);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+        border: 1px solid rgba(var(--theme-rgb), 0.08);
+      }
+
+      body.home-3 .pamtech-property-card:hover {
+        transform: translateY(-8px);
         box-shadow: var(--box-shadow2);
+      }
+
+      body.home-3 .pamtech-property-card__figure {
+        display: block;
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+      }
+
+      body.home-3 .pamtech-property-card__figure img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      body.home-3 .pamtech-property-card:hover .pamtech-property-card__figure img {
+        transform: scale(1.05);
+      }
+
+      body.home-3 .pamtech-property-card__media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background: #0a0f18;
+        overflow: hidden;
+      }
+
+      body.home-3 .pamtech-property-card__poster {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.4s ease;
+        z-index: 1;
+      }
+
+      body.home-3
+        .pamtech-property-card--video.is-playing
+        .pamtech-property-card__poster {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      body.home-3 .pamtech-property-card__video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      body.home-3 .pamtech-property-card--video.is-playing .pamtech-property-card__video {
+        opacity: 1;
+      }
+
+      body.home-3 .pamtech-property-card__badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 4;
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        pointer-events: none;
+      }
+
+      body.home-3 .pamtech-property-card__badge--sale {
+        background: rgba(1, 39, 87, 0.92);
+        color: #fff;
+      }
+
+      body.home-3 .pamtech-property-card__badge--rent {
+        background: rgba(255, 12, 9, 0.92);
+        color: #fff;
+      }
+
+      body.home-3 .pamtech-property-card__badge--clip {
+        left: 12px;
+        right: auto;
+        background: rgba(0, 0, 0, 0.55);
+        color: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      body.home-3 .pamtech-property-card__badge--br {
+        top: auto;
+        bottom: 12px;
+        right: 12px;
+        left: auto;
+      }
+
+      body.home-3 .pamtech-property-play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        width: 76px;
+        height: 76px;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+        transition: transform 0.25s ease;
+      }
+
+      body.home-3 .pamtech-property-play:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+      }
+
+      body.home-3 .pamtech-property-play:focus-visible {
+        outline: 3px solid var(--btn-accent);
+        outline-offset: 4px;
+        border-radius: 50%;
+      }
+
+      body.home-3
+        .pamtech-property-card--video.is-playing
+        .pamtech-property-play {
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, -50%) scale(0.85);
+      }
+
+      body.home-3 .pamtech-property-play__ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.45);
+        animation: pamtechPlayPulse 2s ease-out infinite;
+      }
+
+      body.home-3 .pamtech-property-play__icon {
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          145deg,
+          var(--btn-accent) 0%,
+          #c40a08 50%,
+          var(--theme-color) 100%
+        );
+        color: #fff;
+        font-size: 1.35rem;
+        padding-left: 4px;
+        box-shadow:
+          0 8px 28px rgba(var(--btn-accent-rgb), 0.55),
+          0 0 0 2px rgba(255, 255, 255, 0.25) inset;
+      }
+
+      @keyframes pamtechPlayPulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.9;
+        }
+        70% {
+          transform: scale(1.35);
+          opacity: 0;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body.home-3 .pamtech-property-play__ring {
+          animation: none;
+        }
+      }
+
+      body.home-3 .pamtech-property-card__body {
+        padding: 1.15rem 1.15rem 1.35rem;
+      }
+
+      body.home-3 .pamtech-property-card__title {
+        margin: 0 0 0.4rem;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--color-dark);
+      }
+
+      body.home-3 .pamtech-property-card__title a {
+        color: inherit;
+      }
+
+      body.home-3 .pamtech-property-card__title a:hover {
+        color: var(--theme-color);
+      }
+
+      body.home-3 .pamtech-property-card__meta {
+        margin: 0 0 0.35rem;
+        font-size: 0.875rem;
+        color: var(--body-text-color);
+        display: flex;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+
+      body.home-3 .pamtech-property-card__meta i {
+        margin-top: 0.15rem;
+        color: var(--theme-color);
+      }
+
+      body.home-3 .pamtech-property-card__price {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--btn-accent);
+      }
+
+      body.home-3 .pamtech-property-card__hint {
+        margin: 0.35rem 0 0;
+        font-size: 0.75rem;
+        color: rgba(92, 92, 92, 0.9);
+      }
+
+      /* App download — Pamtech CTA */
+      body.home-3 .download-area--pamtech {
+        position: relative;
+      }
+
+      body.home-3 .download-area--pamtech .download-wrapper.download-pamtech {
+        position: relative;
+        background: linear-gradient(
+          145deg,
+          #0a1628 0%,
+          #061428 42%,
+          #040a10 100%
+        );
+        border-radius: 28px;
+        padding: clamp(2rem, 5vw, 3.25rem);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow:
+          0 32px 80px rgba(0, 0, 0, 0.38),
+          0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+          0 1px 0 rgba(255, 255, 255, 0.06) inset;
+        z-index: 1;
+      }
+
+      body.home-3 .download-area--pamtech .download-wrapper.download-pamtech::before {
+        background-image: none;
+        background:
+          radial-gradient(
+            ellipse 70% 55% at 90% 12%,
+            rgba(255, 12, 9, 0.22) 0%,
+            transparent 58%
+          ),
+          radial-gradient(
+            ellipse 55% 45% at 5% 88%,
+            rgba(1, 39, 87, 0.55) 0%,
+            transparent 55%
+          );
+        opacity: 1;
+        z-index: 0;
+      }
+
+      body.home-3 .download-area--pamtech .download-wrapper.download-pamtech::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(72%, 420px);
+        height: 4px;
+        border-radius: 0 0 12px 12px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 12, 9, 0.85) 35%,
+          rgba(255, 255, 255, 0.35) 50%,
+          rgba(255, 12, 9, 0.85) 65%,
+          transparent
+        );
+        box-shadow: 0 0 28px rgba(255, 12, 9, 0.45);
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__inner {
+        position: relative;
+        z-index: 2;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.35rem;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        color: rgba(245, 250, 255, 0.92);
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__badge i {
+        font-size: 0.65rem;
+        color: var(--btn-accent);
+      }
+
+      body.home-3 .download-area--pamtech .download-content .site-heading .site-title-tagline {
+        color: rgba(245, 250, 255, 0.78);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      body.home-3 .download-area--pamtech .download-content .site-title {
+        color: #f5faff;
+        letter-spacing: -0.02em;
+      }
+
+      body.home-3 .download-area--pamtech .download-content .site-title span {
+        color: #fff;
+        background: linear-gradient(
+          110deg,
+          #ff4a45 0%,
+          var(--btn-accent) 46%,
+          #ff8a35 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__lead {
+        color: rgba(245, 250, 255, 0.82);
+        font-size: 1.0625rem;
+        line-height: 1.75;
+        max-width: 34em;
+        margin-bottom: 0;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__features {
+        margin: 1.35rem 0 0;
+        padding: 0;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__features li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        margin-bottom: 0.7rem;
+        color: rgba(245, 250, 255, 0.9);
+        font-size: 0.9375rem;
+        line-height: 1.45;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__features li:last-child {
+        margin-bottom: 0;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__features i {
+        flex-shrink: 0;
+        margin-top: 0.2rem;
+        color: var(--btn-accent);
+        font-size: 1rem;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores {
+        margin-top: 1.75rem;
+        gap: 1rem;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores a {
+        flex: 1 1 auto;
+        min-width: 200px;
+        padding: 12px 20px;
+        border-radius: 16px;
+        align-items: center;
+        min-height: 58px;
+        color: #f5faff;
+        background: linear-gradient(180deg, #151d28 0%, #0b1018 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+        transition:
+          transform 0.28s ease,
+          box-shadow 0.28s ease,
+          border-color 0.28s ease;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores a:first-child:hover {
+        border-color: rgba(61, 220, 132, 0.55);
+        box-shadow:
+          0 20px 44px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(61, 220, 132, 0.2);
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores a:last-child:hover {
+        border-color: rgba(255, 255, 255, 0.35);
+        box-shadow:
+          0 20px 44px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores a:hover {
+        transform: translateY(-4px);
+        background: linear-gradient(180deg, #1a2432 0%, #0f151f 100%);
+        color: #f5faff;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores a:focus-visible {
+        outline: 2px solid var(--btn-accent);
+        outline-offset: 4px;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores a i {
+        font-size: 2.25rem;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores a:first-child i {
+        color: #3ddc84;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__stores a:last-child i {
+        color: #f5faff;
+      }
+
+      body.home-3 .download-area--pamtech .download-btn-content span {
+        color: rgba(245, 250, 255, 0.72);
+      }
+
+      body.home-3 .download-area--pamtech .download-btn-content strong {
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__note {
+        margin-top: 1.15rem;
+        margin-bottom: 0;
+        color: rgba(245, 250, 255, 0.42);
+        font-size: 0.8125rem;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__phone-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 280px;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__phone-wrap::before {
+        content: "";
+        position: absolute;
+        width: min(360px, 90%);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 12, 9, 0.18) 0%,
+          transparent 68%
+        );
+        filter: blur(2px);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__phone {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        max-width: 380px;
+        margin: 0 auto;
+        z-index: 1;
+      }
+
+      @keyframes pamtechAppPhoneFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      body.home-3 .download-area--pamtech .download-pamtech__phone img {
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 36px 56px rgba(0, 0, 0, 0.5));
+        animation: pamtechAppPhoneFloat 5.5s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body.home-3 .download-area--pamtech .download-pamtech__phone img {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 991px) {
+        body.home-3 .download-area--pamtech .download-wrapper.download-pamtech {
+          padding: 2rem 1.5rem;
+        }
+
+        body.home-3 .download-area--pamtech .download-pamtech__phone-wrap {
+          min-height: 240px;
+          margin-bottom: 0.5rem;
+        }
+
+        body.home-3 .download-area--pamtech .download-pamtech__phone {
+          max-width: 300px;
+        }
+      }
+
+      /* —— Visit promotional overlay (classical) —— */
+      body.home-3.pamtech-promo-open {
+        overflow: hidden;
+      }
+
+      .pamtech-promo {
+        position: fixed;
+        inset: 0;
+        z-index: 10050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .pamtech-promo.pamtech-promo--visible {
+        pointer-events: auto;
+        opacity: 1;
+      }
+
+      .pamtech-promo__backdrop {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse 120% 80% at 50% 40%,
+            rgba(12, 18, 28, 0.55) 0%,
+            rgba(5, 8, 14, 0.82) 55%,
+            rgba(3, 5, 10, 0.92) 100%
+          ),
+          linear-gradient(
+            160deg,
+            rgba(30, 24, 18, 0.35) 0%,
+            transparent 45%
+          );
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .pamtech-promo__panel {
+        position: relative;
+        z-index: 1;
+        width: min(920px, 100%);
+        max-height: min(88vh, 640px);
+        overflow: auto;
+        border-radius: 2px;
+        background: linear-gradient(
+          165deg,
+          #faf6ef 0%,
+          #f3ebe0 42%,
+          #efe4d8 100%
+        );
+        box-shadow:
+          0 0 0 1px rgba(184, 134, 11, 0.35),
+          0 0 0 6px rgba(250, 246, 239, 0.35),
+          0 40px 100px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        transform: translateY(18px) scale(0.97);
+        opacity: 0;
+        transition:
+          transform 0.65s cubic-bezier(0.34, 1.2, 0.64, 1),
+          opacity 0.5s ease;
+      }
+
+      .pamtech-promo.pamtech-promo--visible .pamtech-promo__panel {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      .pamtech-promo__close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 3;
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        line-height: 1;
+        color: #3a2f26;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(184, 134, 11, 0.35);
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          transform 0.2s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .pamtech-promo__close:hover {
+        background: #fff;
+        transform: rotate(90deg);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .pamtech-promo__image-wrap {
+        position: relative;
+        min-height: 260px;
+        background: linear-gradient(145deg, #1a1410 0%, #2d241c 100%);
+      }
+
+      .pamtech-promo__image-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(42, 34, 28, 0.15) 0%,
+          transparent 55%
+        );
+        pointer-events: none;
+      }
+
+      .pamtech-promo__image {
+        width: 100%;
+        height: 100%;
+        min-height: 260px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .pamtech-promo__body {
+        padding: 2.25rem 2.25rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .pamtech-promo__eyebrow {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #7a5c32;
+        margin-bottom: 0.65rem;
+      }
+
+      .pamtech-promo__title {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: #1e1812;
+        line-height: 1.25;
+        margin: 0 0 1rem;
+      }
+
+      .pamtech-promo__rule {
+        width: 72px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          #b8860b 0%,
+          #d4af37 50%,
+          #b8860b 100%
+        );
+        border-radius: 2px;
+        margin-bottom: 1.1rem;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+
+      .pamtech-promo__text {
+        font-size: 0.98rem;
+        line-height: 1.65;
+        color: #4a4036;
+        margin-bottom: 1.5rem;
+        max-width: 38em;
+      }
+
+      .pamtech-promo__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 0.75rem;
+        align-items: center;
+      }
+
+      .pamtech-promo__actions .theme-btn,
+      .pamtech-promo__actions .theme-btn2 {
+        margin: 0;
+      }
+
+      @media (max-width: 767px) {
+        .pamtech-promo__body {
+          padding: 1.75rem 1.35rem 1.5rem;
+        }
+
+        .pamtech-promo__image-wrap {
+          min-height: 200px;
+        }
+
+        .pamtech-promo__image {
+          min-height: 200px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pamtech-promo,
+        .pamtech-promo__panel,
+        .pamtech-promo__close {
+          transition: none !important;
+        }
+
+        .pamtech-promo.pamtech-promo--visible .pamtech-promo__panel {
+          transform: none;
+        }
+      }
+
+      /* —— Cookie consent bar —— */
+      .pamtech-cookie-banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10040;
+        padding: 0 1rem 1rem;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(110%);
+        transition:
+          opacity 0.45s ease,
+          transform 0.65s cubic-bezier(0.34, 1.15, 0.64, 1);
+      }
+
+      .pamtech-cookie-banner.pamtech-cookie-banner--visible {
+        pointer-events: auto;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .pamtech-cookie-banner__inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.5rem;
+        padding: 1.15rem 1.35rem 1.2rem;
+        border-radius: 14px 14px 4px 4px;
+        background: linear-gradient(
+          155deg,
+          rgba(8, 12, 22, 0.94) 0%,
+          rgba(14, 20, 34, 0.92) 50%,
+          rgba(6, 10, 18, 0.96) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 2px solid transparent;
+        border-image: linear-gradient(
+            90deg,
+            transparent,
+            rgba(212, 175, 55, 0.85),
+            rgba(255, 12, 9, 0.55),
+            transparent
+          )
+          1;
+        box-shadow:
+          0 -12px 48px rgba(0, 0, 0, 0.35),
+          0 0 0 1px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .pamtech-cookie-banner__icon {
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        color: #ffe8a8;
+        background: linear-gradient(
+          145deg,
+          rgba(212, 175, 55, 0.22) 0%,
+          rgba(1, 39, 87, 0.35) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      .pamtech-cookie-banner__text {
+        flex: 1 1 220px;
+        min-width: 0;
+      }
+
+      .pamtech-cookie-banner__text strong {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgba(255, 250, 245, 0.98);
+        margin-bottom: 0.35rem;
+      }
+
+      .pamtech-cookie-banner__text p {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: rgba(230, 236, 245, 0.78);
+      }
+
+      .pamtech-cookie-banner__text a {
+        color: #d4af37;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .pamtech-cookie-banner__text a:hover {
+        color: #ffe8a8;
+      }
+
+      .pamtech-cookie-banner__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.65rem;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .pamtech-cookie-banner__actions .theme-btn,
+      .pamtech-cookie-banner__actions .theme-btn2 {
+        margin: 0;
+        padding: 0.55rem 1.15rem;
+        font-size: 0.8125rem;
+        border-radius: 999px;
+      }
+
+      .pamtech-cookie-banner__actions .theme-btn2 {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: rgba(255, 255, 255, 0.92) !important;
+      }
+
+      .pamtech-cookie-banner__actions .theme-btn2:hover {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pamtech-cookie-banner {
+          transition: opacity 0.2s ease;
+          transform: none;
+        }
       }
     </style>
   </head>
@@ -808,6 +1929,92 @@
         <p class="preloader-label">Pamtech</p>
         <div class="preloader-bar">
           <span class="preloader-bar__fill"></span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="pamtech-visit-promo"
+      class="pamtech-promo"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pamtech-promo-title"
+      aria-describedby="pamtech-promo-desc"
+    >
+      <div class="pamtech-promo__backdrop" aria-hidden="true"></div>
+      <div class="pamtech-promo__panel">
+        <button
+          type="button"
+          class="pamtech-promo__close"
+          id="pamtech-promo-close"
+          aria-label="Close promotion"
+        >
+          &times;
+        </button>
+        <div class="row g-0 align-items-stretch">
+          <div class="col-md-5 pamtech-promo__image-wrap">
+            <img
+              class="pamtech-promo__image"
+              src="motob/assets/img/car/01.jpg"
+              alt="Featured genuine automotive part"
+              width="460"
+              height="520"
+              loading="lazy"
+            />
+          </div>
+          <div class="col-md-7 pamtech-promo__body">
+            <p class="pamtech-promo__eyebrow">Pamtech · Since excellence</p>
+            <h2 id="pamtech-promo-title" class="pamtech-promo__title">
+              Genuine Parts. Timeless Trust.
+            </h2>
+            <div class="pamtech-promo__rule" aria-hidden="true"></div>
+            <p id="pamtech-promo-desc" class="pamtech-promo__text">
+              Welcome to Pamtech—your destination for authentic auto parts,
+              dependable sourcing, and expert support. Explore this week’s
+              highlighted line and keep your fleet or daily driver
+              road-ready.
+            </p>
+            <div class="pamtech-promo__actions">
+              <a href="shop.html" class="theme-btn"
+                >Shop featured parts<i class="fas fa-arrow-right-long"></i
+              ></a>
+              <button type="button" class="theme-btn theme-btn2" id="pamtech-promo-dismiss">
+                Continue browsing<i class="fas fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="pamtech-cookie-consent"
+      class="pamtech-cookie-banner"
+      hidden
+      role="region"
+      aria-label="Cookie consent"
+    >
+      <div class="pamtech-cookie-banner__inner">
+        <div class="pamtech-cookie-banner__icon" aria-hidden="true">
+          <i class="fas fa-cookie-bite"></i>
+        </div>
+        <div class="pamtech-cookie-banner__text">
+          <strong>Your privacy, thoughtfully handled</strong>
+          <p>
+            We use cookies to improve your experience, remember preferences,
+            and understand how our site is used. By continuing, you agree to
+            our use of cookies as described in our
+            <a href="privacy.html">Privacy Policy</a>.
+          </p>
+        </div>
+        <div class="pamtech-cookie-banner__actions">
+          <button type="button" class="theme-btn2" id="pamtech-cookie-essential">
+            Essential only
+          </button>
+          <button type="button" class="theme-btn" id="pamtech-cookie-accept">
+            Accept all<i class="fas fa-check ms-1"></i>
+          </button>
         </div>
       </div>
     </div>
@@ -832,7 +2039,7 @@
                   </li>
                   <li>
                     <a href="tel:+21236547898"
-                      ><i class="far fa-phone-volume"></i> +2 123 654 7898</a
+                      ><i class="far fa-phone-volume"></i>  +234 (903) 358‑9342</a
                     >
                   </li>
                   <li>
@@ -1244,19 +2451,19 @@
                     >
                       <div class="item" data-slide-index="0">
                         <img
-                          src="motob/assets/img/slider/hero-2.png"
+                          src="motob/assets/img/slider/jeep.jpg"
                           alt="Premium vehicles — Pamtech quality parts"
                         />
                       </div>
                       <div class="item" data-slide-index="1">
                         <img
-                          src="motob/assets/img/slider/hero-1.png"
+                          src="motob/assets/img/slider/estate.png"
                           alt="Luxury automotive — Pamtech fitment expertise"
                         />
                       </div>
                       <div class="item" data-slide-index="2">
                         <img
-                          src="motob/assets/img/slider/hero-3.png"
+                          src="motob/assets/img/slider/tanker.jpg"
                           alt="Performance driving — Pamtech road-ready parts"
                         />
                       </div>
@@ -1269,104 +2476,345 @@
         </div>
       </div>
 
-      <div class="find-car">
+      <div class="find-car pamtech-search-hub">
         <div class="container">
-          <div class="find-car-form">
-            <h4 class="find-car-title">Let's Find Your Perfect Car</h4>
-            <form action="#">
-              <div class="row">
-                <div class="col-lg-3">
-                  <div class="form-group">
-                    <label>Car Condition</label>
-                    <select class="select">
-                      <option value="1">All Status</option>
-                      <option value="2">New Car</option>
-                      <option value="3">Used Car</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-lg-3">
-                  <div class="form-group">
-                    <label>Brand Name</label>
-                    <select class="select">
-                      <option value="1">All Brand</option>
-                      <option value="2">BMW</option>
-                      <option value="3">Ferrari</option>
-                      <option value="4">Marcediz Benz</option>
-                      <option value="5">Hyundai</option>
-                      <option value="6">Nissan</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-lg-3">
-                  <div class="form-group">
-                    <label>Car Model</label>
-                    <select class="select">
-                      <option value="1">All Model</option>
-                      <option value="2">3-Series</option>
-                      <option value="3">Carrera</option>
-                      <option value="4">G-TR</option>
-                      <option value="3">Macan</option>
-                      <option value="3">N-Series</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-lg-3">
-                  <div class="form-group">
-                    <label>Choose Year</label>
-                    <select class="select">
-                      <option value="1">All Year</option>
-                      <option value="2">2024</option>
-                      <option value="3">2023</option>
-                      <option value="4">2022</option>
-                      <option value="5">2021</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-lg-3">
-                  <div class="form-group">
-                    <label>Choose Milieage</label>
-                    <select class="select">
-                      <option value="1">All Milieage</option>
-                      <option value="2">2000 Miles</option>
-                      <option value="3">3000 Miles</option>
-                      <option value="4">4000 Miles</option>
-                      <option value="5">5000 Miles</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-lg-3">
-                  <div class="form-group">
-                    <label>Price Range</label>
-                    <select class="select">
-                      <option value="1">All Price</option>
-                      <option value="2">$1,000 - $5,000</option>
-                      <option value="3">$5,000 - $10,000</option>
-                      <option value="4">$15,000 - $20,000</option>
-                      <option value="5">$20,000 - $25,000</option>
-                      <option value="6">$25,000 - $30,000</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-lg-3">
-                  <div class="form-group">
-                    <label>Body Type</label>
-                    <select class="select">
-                      <option value="1">All Body Type</option>
-                      <option value="2">Sedan</option>
-                      <option value="5">Compact</option>
-                      <option value="3">Coupe</option>
-                      <option value="4">Wagon</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="col-lg-3 align-self-end">
-                  <button class="theme-btn" type="submit">
-                    <span class="far fa-search"></span> Find Your Car
-                  </button>
-                </div>
+          <div class="find-car-form pamtech-search-hub__surface">
+            <div class="row align-items-end g-3 g-lg-4 mb-2 mb-lg-3">
+              <div class="col-lg-7">
+                <span class="pamtech-search-hub__eyebrow"
+                  ><i class="flaticon-drive"></i> Pamtech search</span
+                >
+                <h4 class="find-car-title pamtech-search-hub__heading">
+                  Find auto parts &amp; real estate in one place
+                </h4>
               </div>
-            </form>
+              <div class="col-lg-5">
+                <ul
+                  class="nav pamtech-search-hub__switch"
+                  id="pamtech-search-tabs"
+                  role="tablist"
+                >
+                  <li class="nav-item flex-fill" role="presentation">
+                    <button
+                      class="nav-link active w-100"
+                      id="pamtech-tab-parts"
+                      data-bs-toggle="tab"
+                      data-bs-target="#pamtech-pane-parts"
+                      type="button"
+                      role="tab"
+                      aria-controls="pamtech-pane-parts"
+                      aria-selected="true"
+                    >
+                      <i class="fas fa-cog me-1" aria-hidden="true"></i> Auto
+                      parts
+                    </button>
+                  </li>
+                  <li class="nav-item flex-fill" role="presentation">
+                    <button
+                      class="nav-link w-100"
+                      id="pamtech-tab-estate"
+                      data-bs-toggle="tab"
+                      data-bs-target="#pamtech-pane-estate"
+                      type="button"
+                      role="tab"
+                      aria-controls="pamtech-pane-estate"
+                      aria-selected="false"
+                    >
+                      <i class="fas fa-building me-1" aria-hidden="true"></i>
+                      Real estate
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tab-content" id="pamtech-search-tab-content">
+              <div
+                class="tab-pane fade show active"
+                id="pamtech-pane-parts"
+                role="tabpanel"
+                aria-labelledby="pamtech-tab-parts"
+                tabindex="0"
+              >
+                <form
+                  class="pamtech-search-hub__form"
+                  method="get"
+                  action="shop.html"
+                >
+                  <div class="row g-3">
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-part-category">Part category</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-part-category"
+                          name="category"
+                        >
+                          <option value="">All categories</option>
+                          <option value="brakes">Brakes &amp; rotors</option>
+                          <option value="filters">Filters (air, oil, cabin)</option>
+                          <option value="engine">Engine &amp; cooling</option>
+                          <option value="electrical">Electrical &amp; lighting</option>
+                          <option value="suspension">Suspension &amp; steering</option>
+                          <option value="transmission">Transmission &amp; driveline</option>
+                          <option value="body">Body &amp; trim</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-part-make">Vehicle make</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-part-make"
+                          name="make"
+                        >
+                          <option value="">Any make</option>
+                          <option value="toyota">Toyota</option>
+                          <option value="honda">Honda</option>
+                          <option value="mercedes">Mercedes-Benz</option>
+                          <option value="bmw">BMW</option>
+                          <option value="ford">Ford</option>
+                          <option value="hyundai">Hyundai</option>
+                          <option value="nissan">Nissan</option>
+                          <option value="volkswagen">Volkswagen</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-part-type">Part type</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-part-type"
+                          name="part_type"
+                        >
+                          <option value="">Any</option>
+                          <option value="oem">OEM / factory-style</option>
+                          <option value="aftermarket">Aftermarket</option>
+                          <option value="reman">Remanufactured</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-part-q">Keyword or part number</label>
+                        <input
+                          type="search"
+                          class="form-control"
+                          id="pamtech-part-q"
+                          name="q"
+                          placeholder="e.g. brake pad, oil filter, VIN…"
+                          autocomplete="off"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-part-brand">Brand line</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-part-brand"
+                          name="brand"
+                        >
+                          <option value="">Any brand</option>
+                          <option value="bosch">Bosch</option>
+                          <option value="denso">Denso</option>
+                          <option value="mann">Mann-Filter</option>
+                          <option value="ngk">NGK</option>
+                          <option value="ate">ATE</option>
+                          <option value="valeo">Valeo</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-part-price">Price range</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-part-price"
+                          name="price"
+                        >
+                          <option value="">Any price</option>
+                          <option value="0-50">Under ₦50,000</option>
+                          <option value="50-150">₦50,000 – ₦150,000</option>
+                          <option value="150-500">₦150,000 – ₦500,000</option>
+                          <option value="500+">Above ₦500,000</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-part-stock">Availability</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-part-stock"
+                          name="stock"
+                        >
+                          <option value="">All</option>
+                          <option value="in_stock">In stock</option>
+                          <option value="order">Available to order</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 align-self-end">
+                      <button
+                        class="theme-btn pamtech-search-hub__submit"
+                        type="submit"
+                      >
+                        <span class="far fa-search" aria-hidden="true"></span>
+                        Search parts
+                      </button>
+                    </div>
+                  </div>
+                  <p class="pamtech-search-hub__hint">
+                    Tip: add a keyword or part number for faster results. You
+                    will be taken to the shop catalog with your filters applied.
+                  </p>
+                </form>
+              </div>
+
+              <div
+                class="tab-pane fade"
+                id="pamtech-pane-estate"
+                role="tabpanel"
+                aria-labelledby="pamtech-tab-estate"
+                tabindex="0"
+              >
+                <form
+                  class="pamtech-search-hub__form"
+                  method="get"
+                  action="listing-grid.html"
+                >
+                  <div class="row g-3">
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-estate-location">City / area</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-estate-location"
+                          name="location"
+                        >
+                          <option value="">Any location</option>
+                          <option value="lagos">Lagos</option>
+                          <option value="abuja">Abuja</option>
+                          <option value="port-harcourt">Port Harcourt</option>
+                          <option value="kano">Kano</option>
+                          <option value="ibadan">Ibadan</option>
+                          <option value="other">Other / nationwide</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-estate-property">Property type</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-estate-property"
+                          name="property"
+                        >
+                          <option value="">All types</option>
+                          <option value="residential">Residential</option>
+                          <option value="commercial">Commercial</option>
+                          <option value="land">Land / plots</option>
+                          <option value="industrial">Industrial</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-estate-deal">Listing</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-estate-deal"
+                          name="deal"
+                        >
+                          <option value="">Sale or rent</option>
+                          <option value="sale">For sale</option>
+                          <option value="rent">For rent</option>
+                          <option value="lease">Lease</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-estate-beds">Bedrooms</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-estate-beds"
+                          name="beds"
+                        >
+                          <option value="">Any</option>
+                          <option value="studio">Studio</option>
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                          <option value="5+">5+</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-estate-budget">Budget range</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-estate-budget"
+                          name="budget"
+                        >
+                          <option value="">Any budget</option>
+                          <option value="0-50m">Under ₦50M</option>
+                          <option value="50-150m">₦50M – ₦150M</option>
+                          <option value="150-500m">₦150M – ₦500M</option>
+                          <option value="500m+">₦500M+</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                      <div class="form-group">
+                        <label for="pamtech-estate-area">Size (optional)</label>
+                        <select
+                          class="form-select"
+                          id="pamtech-estate-area"
+                          name="size"
+                        >
+                          <option value="">Any size</option>
+                          <option value="0-300">Up to 300 m²</option>
+                          <option value="300-800">300 – 800 m²</option>
+                          <option value="800+">800 m²+</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                      <div class="form-group">
+                        <label for="pamtech-estate-q">Keyword</label>
+                        <input
+                          type="search"
+                          class="form-control"
+                          id="pamtech-estate-q"
+                          name="q"
+                          placeholder="Estate name, district, LGA…"
+                          autocomplete="off"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 align-self-end">
+                      <button
+                        class="theme-btn pamtech-search-hub__submit"
+                        type="submit"
+                      >
+                        <span class="far fa-search" aria-hidden="true"></span>
+                        Search properties
+                      </button>
+                    </div>
+                  </div>
+                  <p class="pamtech-search-hub__hint">
+                    Browse vetted listings: refine by location and budget, then
+                    open details on the properties grid.
+                  </p>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1384,62 +2832,106 @@
               </div>
             </div>
           </div>
-          <div class="row">
-            <div class="col-6 col-md-3 col-lg-2">
-              <a href="#" class="brand-item wow fadeInUp" data-wow-delay=".25s">
-                <div class="brand-img">
-                  <img src="motob/assets/img/brand/01.png" alt />
-                </div>
-                <h5>Ferrari</h5>
-              </a>
-            </div>
-            <div class="col-6 col-md-3 col-lg-2">
-              <a href="#" class="brand-item wow fadeInUp" data-wow-delay=".50s">
-                <div class="brand-img">
-                  <img src="motob/assets/img/brand/02.png" alt />
-                </div>
-                <h5>Hyundai</h5>
-              </a>
-            </div>
-            <div class="col-6 col-md-3 col-lg-2">
-              <a href="#" class="brand-item wow fadeInUp" data-wow-delay=".75s">
-                <div class="brand-img">
-                  <img src="motob/assets/img/brand/03.png" alt />
-                </div>
-                <h5>Mercedes Benz</h5>
-              </a>
-            </div>
-            <div class="col-6 col-md-3 col-lg-2">
-              <a href="#" class="brand-item wow fadeInUp" data-wow-delay="1s">
-                <div class="brand-img">
-                  <img src="motob/assets/img/brand/04.png" alt />
-                </div>
-                <h5>Toyota</h5>
-              </a>
-            </div>
-            <div class="col-6 col-md-3 col-lg-2">
-              <a
-                href="#"
-                class="brand-item wow fadeInUp"
-                data-wow-delay="1.25s"
-              >
-                <div class="brand-img">
-                  <img src="motob/assets/img/brand/05.png" alt />
-                </div>
-                <h5>BMW</h5>
-              </a>
-            </div>
-            <div class="col-6 col-md-3 col-lg-2">
-              <a
-                href="#"
-                class="brand-item wow fadeInUp"
-                data-wow-delay="1.50s"
-              >
-                <div class="brand-img">
-                  <img src="motob/assets/img/brand/06.png" alt />
-                </div>
-                <h5>Nissan</h5>
-              </a>
+          <div
+            class="pamtech-brand-marquee"
+            role="region"
+            aria-label="Partner brands"
+          >
+            <div class="pamtech-brand-marquee__track">
+              <div class="pamtech-brand-marquee__sequence">
+                <a href="#" class="brand-item">
+                  <div class="brand-img">
+                    <img
+                      src="motob/assets/img/brand/01.png"
+                      alt="Ferrari"
+                    />
+                  </div>
+                  <h5>Ferrari</h5>
+                </a>
+                <a href="#" class="brand-item">
+                  <div class="brand-img">
+                    <img
+                      src="motob/assets/img/brand/02.png"
+                      alt="Hyundai"
+                    />
+                  </div>
+                  <h5>Hyundai</h5>
+                </a>
+                <a href="#" class="brand-item">
+                  <div class="brand-img">
+                    <img
+                      src="motob/assets/img/brand/03.png"
+                      alt="Mercedes-Benz"
+                    />
+                  </div>
+                  <h5>Mercedes Benz</h5>
+                </a>
+                <a href="#" class="brand-item">
+                  <div class="brand-img">
+                    <img src="motob/assets/img/brand/04.png" alt="Toyota" />
+                  </div>
+                  <h5>Toyota</h5>
+                </a>
+                <a href="#" class="brand-item">
+                  <div class="brand-img">
+                    <img src="motob/assets/img/brand/05.png" alt="BMW" />
+                  </div>
+                  <h5>BMW</h5>
+                </a>
+                <a href="#" class="brand-item">
+                  <div class="brand-img">
+                    <img src="motob/assets/img/brand/06.png" alt="Nissan" />
+                  </div>
+                  <h5>Nissan</h5>
+                </a>
+              </div>
+              <div class="pamtech-brand-marquee__sequence" aria-hidden="true">
+                <a href="#" class="brand-item" tabindex="-1">
+                  <div class="brand-img">
+                    <img
+                      src="motob/assets/img/brand/01.png"
+                      alt=""
+                    />
+                  </div>
+                  <h5>Ferrari</h5>
+                </a>
+                <a href="#" class="brand-item" tabindex="-1">
+                  <div class="brand-img">
+                    <img
+                      src="motob/assets/img/brand/02.png"
+                      alt=""
+                    />
+                  </div>
+                  <h5>Hyundai</h5>
+                </a>
+                <a href="#" class="brand-item" tabindex="-1">
+                  <div class="brand-img">
+                    <img
+                      src="motob/assets/img/brand/03.png"
+                      alt=""
+                    />
+                  </div>
+                  <h5>Mercedes Benz</h5>
+                </a>
+                <a href="#" class="brand-item" tabindex="-1">
+                  <div class="brand-img">
+                    <img src="motob/assets/img/brand/04.png" alt="" />
+                  </div>
+                  <h5>Toyota</h5>
+                </a>
+                <a href="#" class="brand-item" tabindex="-1">
+                  <div class="brand-img">
+                    <img src="motob/assets/img/brand/05.png" alt="" />
+                  </div>
+                  <h5>BMW</h5>
+                </a>
+                <a href="#" class="brand-item" tabindex="-1">
+                  <div class="brand-img">
+                    <img src="motob/assets/img/brand/06.png" alt="" />
+                  </div>
+                  <h5>Nissan</h5>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -1462,10 +2954,14 @@
                   </h2>
                 </div>
                 <p class="about-text">
-                  From OEM-grade components to specialist support, we connect
-                  drivers, workshops, and fleets with parts you can stake your
-                  reputation on. Built on decades of supply-chain expertise and
-                  a relentless focus on authenticity.
+                  Pamtech Auto Parts is your trusted destination for genuine auto
+                  parts—from gearboxes and cooling systems to engine, electrical,
+                  suspension, and lubricants. We specialize in high-performance
+                  vehicle components sourced through reliable industry channels,
+                  not random markets, so you receive durable, manufacturer-approved
+                  parts built to last. Whether you maintain a personal car or
+                  manage a fleet, Pamtech delivers quality you can depend on, with
+                  secure payment and support whenever you need it.
                 </p>
                 <div class="about-metrics">
                   <div class="about-metric">
@@ -1538,9 +3034,9 @@
             <div class="col-lg-6 mx-auto">
               <div class="site-heading text-center">
                 <span class="site-title-tagline"
-                  ><i class="flaticon-drive"></i> New Arrivals</span
+                  ><i class="flaticon-drive"></i> Auto Parts</span
                 >
-                <h2 class="site-title">Let's Check Latest <span>Cars</span></h2>
+                <h2 class="site-title">Featured <span>Products</span></h2>
                 <div class="heading-divider"></div>
               </div>
             </div>
@@ -1549,34 +3045,54 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
               <div class="car-item wow fadeInUp" data-wow-delay=".25s">
                 <div class="car-img">
-                  <span class="car-status status-1">Used</span>
-                  <img src="motob/assets/img/car/01.jpg" alt />
+                  <span class="car-status status-2">In Stock</span>
+                  <img
+                    src="motob/assets/img/car/01.jpg"
+                    alt="Ceramic brake pad set"
+                  />
                   <div class="car-btns">
-                    <a href="#"><i class="far fa-heart"></i></a>
-                    <a href="#"><i class="far fa-arrows-repeat"></i></a>
+                    <a href="shop-cart.html" title="Add to cart"
+                      ><i class="far fa-shopping-cart"></i
+                    ></a>
+                    <a href="contact.html" title="Request quote"
+                      ><i class="far fa-envelope"></i
+                    ></a>
                   </div>
                 </div>
                 <div class="car-content">
                   <div class="car-top">
-                    <h4><a href="#">Mercedes Benz Car</a></h4>
+                    <h4>Ceramic Brake Pad Set (Front)</h4>
                     <div class="car-rate">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
-                      <span>5.0 (58.5k Review)</span>
+                      <span>4.9 (312 reviews)</span>
                     </div>
                   </div>
                   <ul class="car-list">
-                    <li><i class="far fa-steering-wheel"></i>Automatic</li>
-                    <li><i class="far fa-road"></i>10.15km / 1-litre</li>
-                    <li><i class="far fa-car"></i>Model: 2024</li>
-                    <li><i class="far fa-gas-pump"></i>Hybrid</li>
+                    <li><i class="far fa-barcode"></i>SKU: PT-BRK-1001</li>
+                    <li><i class="far fa-certificate"></i>OE-style fitment</li>
+                    <li><i class="far fa-shield-check"></i>Low dust formula</li>
+                    <li><i class="far fa-box"></i>Includes hardware kit</li>
                   </ul>
                   <div class="car-footer">
-                    <span class="car-price">$45,620</span>
-                    <a href="#" class="theme-btn"
+                    <span class="car-price">$89.00</span>
+                    <a
+                      href="#"
+                      class="theme-btn pamtech-part-details"
+                      data-bs-toggle="modal"
+                      data-bs-target="#pamtechPartDetailModal"
+                      data-part-title="Ceramic Brake Pad Set (Front)"
+                      data-part-sku="PT-BRK-1001"
+                      data-part-price="$89.00"
+                      data-part-img="motob/assets/img/car/01.jpg"
+                      data-part-spec1="Position: Front axle (pair)"
+                      data-part-spec2="Material: Ceramic composite"
+                      data-part-spec3="Noise: Shimmed &amp; chamfered"
+                      data-part-spec4="Warranty: 12 months / 20,000 km"
+                      data-part-desc="Premium ceramic pads for quiet stops, reduced dust, and consistent performance in daily driving. Includes abutment clips and synthetic lubricant where applicable."
                       ><span class="far fa-eye"></span>Details</a
                     >
                   </div>
@@ -1586,33 +3102,53 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
               <div class="car-item wow fadeInUp" data-wow-delay=".50s">
                 <div class="car-img">
-                  <img src="motob/assets/img/car/02.jpg" alt />
+                  <img
+                    src="motob/assets/img/car/02.jpg"
+                    alt="Heavy-duty engine air filter"
+                  />
                   <div class="car-btns">
-                    <a href="#"><i class="far fa-heart"></i></a>
-                    <a href="#"><i class="far fa-arrows-repeat"></i></a>
+                    <a href="shop-cart.html" title="Add to cart"
+                      ><i class="far fa-shopping-cart"></i
+                    ></a>
+                    <a href="contact.html" title="Request quote"
+                      ><i class="far fa-envelope"></i
+                    ></a>
                   </div>
                 </div>
                 <div class="car-content">
                   <div class="car-top">
-                    <h4><a href="#">Yellow Ferrari 458</a></h4>
+                    <h4>Heavy-Duty Engine Air Filter</h4>
                     <div class="car-rate">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
-                      <span>5.0 (58.5k Review)</span>
+                      <span>4.8 (198 reviews)</span>
                     </div>
                   </div>
                   <ul class="car-list">
-                    <li><i class="far fa-steering-wheel"></i>Automatic</li>
-                    <li><i class="far fa-road"></i>10.15km / 1-litre</li>
-                    <li><i class="far fa-car"></i>Model: 2024</li>
-                    <li><i class="far fa-gas-pump"></i>Hybrid</li>
+                    <li><i class="far fa-barcode"></i>SKU: PT-FLT-2204</li>
+                    <li><i class="far fa-wind"></i>High-flow media</li>
+                    <li><i class="far fa-filter"></i>99% efficiency target</li>
+                    <li><i class="far fa-recycle"></i>Service interval: 15k km</li>
                   </ul>
                   <div class="car-footer">
-                    <span class="car-price">$90,250</span>
-                    <a href="#" class="theme-btn"
+                    <span class="car-price">$24.50</span>
+                    <a
+                      href="#"
+                      class="theme-btn pamtech-part-details"
+                      data-bs-toggle="modal"
+                      data-bs-target="#pamtechPartDetailModal"
+                      data-part-title="Heavy-Duty Engine Air Filter"
+                      data-part-sku="PT-FLT-2204"
+                      data-part-price="$24.50"
+                      data-part-img="motob/assets/img/car/02.jpg"
+                      data-part-spec1="Type: Panel / cartridge (verify VIN)"
+                      data-part-spec2="Media: Synthetic blend"
+                      data-part-spec3="Sealing: OEM-style gasket"
+                      data-part-spec4="Recommended: With cabin filter"
+                      data-part-desc="Traps dust and pollen before it reaches the engine—helps protect MAF sensors and maintain fuel economy when replaced on schedule."
                       ><span class="far fa-eye"></span>Details</a
                     >
                   </div>
@@ -1622,33 +3158,54 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
               <div class="car-item wow fadeInUp" data-wow-delay=".75s">
                 <div class="car-img">
-                  <img src="motob/assets/img/car/03.jpg" alt />
+                  <span class="car-status status-1">Low Stock</span>
+                  <img
+                    src="motob/assets/img/car/03.jpg"
+                    alt="Platinum spark plugs set of four"
+                  />
                   <div class="car-btns">
-                    <a href="#"><i class="far fa-heart"></i></a>
-                    <a href="#"><i class="far fa-arrows-repeat"></i></a>
+                    <a href="shop-cart.html" title="Add to cart"
+                      ><i class="far fa-shopping-cart"></i
+                    ></a>
+                    <a href="contact.html" title="Request quote"
+                      ><i class="far fa-envelope"></i
+                    ></a>
                   </div>
                 </div>
                 <div class="car-content">
                   <div class="car-top">
-                    <h4><a href="#">Black Audi Q7</a></h4>
+                    <h4>Platinum Spark Plugs (Set of 4)</h4>
                     <div class="car-rate">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
-                      <span>5.0 (58.5k Review)</span>
+                      <span>4.9 (441 reviews)</span>
                     </div>
                   </div>
                   <ul class="car-list">
-                    <li><i class="far fa-steering-wheel"></i>Automatic</li>
-                    <li><i class="far fa-road"></i>10.15km / 1-litre</li>
-                    <li><i class="far fa-car"></i>Model: 2024</li>
-                    <li><i class="far fa-gas-pump"></i>Hybrid</li>
+                    <li><i class="far fa-barcode"></i>SKU: PT-SPK-4400</li>
+                    <li><i class="far fa-bolt"></i>Platinum center electrode</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Pre-gapped</li>
+                    <li><i class="fas fa-fire"></i>Stable idle &amp; pickup</li>
                   </ul>
                   <div class="car-footer">
-                    <span class="car-price">$44,350</span>
-                    <a href="#" class="theme-btn"
+                    <span class="car-price">$48.00</span>
+                    <a
+                      href="#"
+                      class="theme-btn pamtech-part-details"
+                      data-bs-toggle="modal"
+                      data-bs-target="#pamtechPartDetailModal"
+                      data-part-title="Platinum Spark Plugs (Set of 4)"
+                      data-part-sku="PT-SPK-4400"
+                      data-part-price="$48.00"
+                      data-part-img="motob/assets/img/car/03.jpg"
+                      data-part-spec1="Thread: M14 (common 4-cyl)"
+                      data-part-spec2="Heat range: OEM matched"
+                      data-part-spec3="Gap: As labeled on box"
+                      data-part-spec4="Torque: Follow service manual"
+                      data-part-desc="Long-life platinum plugs for smoother starts and efficient combustion. Confirm engine code before install—we can verify fitment for your vehicle."
                       ><span class="far fa-eye"></span>Details</a
                     >
                   </div>
@@ -1658,34 +3215,54 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
               <div class="car-item wow fadeInUp" data-wow-delay="1s">
                 <div class="car-img">
-                  <span class="car-status status-2">New</span>
-                  <img src="motob/assets/img/car/04.jpg" alt />
+                  <span class="car-status status-2">In Stock</span>
+                  <img
+                    src="motob/assets/img/car/04.jpg"
+                    alt="Synthetic engine oil 5W-30 five litre"
+                  />
                   <div class="car-btns">
-                    <a href="#"><i class="far fa-heart"></i></a>
-                    <a href="#"><i class="far fa-arrows-repeat"></i></a>
+                    <a href="shop-cart.html" title="Add to cart"
+                      ><i class="far fa-shopping-cart"></i
+                    ></a>
+                    <a href="contact.html" title="Request quote"
+                      ><i class="far fa-envelope"></i
+                    ></a>
                   </div>
                 </div>
                 <div class="car-content">
                   <div class="car-top">
-                    <h4><a href="#">BMW Sports Car</a></h4>
+                    <h4>Synthetic Engine Oil 5W-30 (5L)</h4>
                     <div class="car-rate">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
-                      <span>5.0 (58.5k Review)</span>
+                      <span>4.9 (1.2k reviews)</span>
                     </div>
                   </div>
                   <ul class="car-list">
-                    <li><i class="far fa-steering-wheel"></i>Automatic</li>
-                    <li><i class="far fa-road"></i>10.15km / 1-litre</li>
-                    <li><i class="far fa-car"></i>Model: 2024</li>
-                    <li><i class="far fa-gas-pump"></i>Hybrid</li>
+                    <li><i class="far fa-barcode"></i>SKU: PT-OIL-5W30-5L</li>
+                    <li><i class="far fa-flask"></i>Full synthetic</li>
+                    <li><i class="far fa-temperature-half"></i>5W-30 API SP</li>
+                    <li><i class="far fa-oil-can"></i>5 litre jug</li>
                   </ul>
                   <div class="car-footer">
-                    <span class="car-price">$78,760</span>
-                    <a href="#" class="theme-btn"
+                    <span class="car-price">$42.00</span>
+                    <a
+                      href="#"
+                      class="theme-btn pamtech-part-details"
+                      data-bs-toggle="modal"
+                      data-bs-target="#pamtechPartDetailModal"
+                      data-part-title="Synthetic Engine Oil 5W-30 (5L)"
+                      data-part-sku="PT-OIL-5W30-5L"
+                      data-part-price="$42.00"
+                      data-part-img="motob/assets/img/car/04.jpg"
+                      data-part-spec1="Viscosity: SAE 5W-30"
+                      data-part-spec2="Performance: API SP / ILSAC GF-6"
+                      data-part-spec3="Packaging: 5L with pour spout"
+                      data-part-spec4="Note: Check OEM oil spec"
+                      data-part-desc="Advanced synthetic formulation for turbo and non-turbo engines—excellent high-temperature stability and cold-start protection."
                       ><span class="far fa-eye"></span>Details</a
                     >
                   </div>
@@ -1695,34 +3272,54 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
               <div class="car-item wow fadeInUp" data-wow-delay=".25s">
                 <div class="car-img">
-                  <span class="car-status status-1">Used</span>
-                  <img src="motob/assets/img/car/05.jpg" alt />
+                  <span class="car-status status-2">In Stock</span>
+                  <img
+                    src="motob/assets/img/car/05.jpg"
+                    alt="Remanufactured alternator 120 amp"
+                  />
                   <div class="car-btns">
-                    <a href="#"><i class="far fa-heart"></i></a>
-                    <a href="#"><i class="far fa-arrows-repeat"></i></a>
+                    <a href="shop-cart.html" title="Add to cart"
+                      ><i class="far fa-shopping-cart"></i
+                    ></a>
+                    <a href="contact.html" title="Request quote"
+                      ><i class="far fa-envelope"></i
+                    ></a>
                   </div>
                 </div>
                 <div class="car-content">
                   <div class="car-top">
-                    <h4><a href="#">White Tesla Car</a></h4>
+                    <h4>Alternator 120A (Remanufactured)</h4>
                     <div class="car-rate">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
-                      <i class="fas fa-star"></i>
-                      <span>5.0 (58.5k Review)</span>
+                      <i class="fas fa-star-half-alt"></i>
+                      <span>4.7 (96 reviews)</span>
                     </div>
                   </div>
                   <ul class="car-list">
-                    <li><i class="far fa-steering-wheel"></i>Automatic</li>
-                    <li><i class="far fa-road"></i>10.15km / 1-litre</li>
-                    <li><i class="far fa-car"></i>Model: 2024</li>
-                    <li><i class="far fa-gas-pump"></i>Hybrid</li>
+                    <li><i class="far fa-barcode"></i>SKU: PT-ALT-120R</li>
+                    <li><i class="far fa-bolt"></i>120A output</li>
+                    <li><i class="far fa-plug"></i>Clutch pulley (where fitted)</li>
+                    <li><i class="far fa-rotate"></i>Bench-tested reman</li>
                   </ul>
                   <div class="car-footer">
-                    <span class="car-price">$64,230</span>
-                    <a href="#" class="theme-btn"
+                    <span class="car-price">$189.00</span>
+                    <a
+                      href="#"
+                      class="theme-btn pamtech-part-details"
+                      data-bs-toggle="modal"
+                      data-bs-target="#pamtechPartDetailModal"
+                      data-part-title="Alternator 120A (Remanufactured)"
+                      data-part-sku="PT-ALT-120R"
+                      data-part-price="$189.00"
+                      data-part-img="motob/assets/img/car/05.jpg"
+                      data-part-spec1="Output: 12V / 120A typical"
+                      data-part-spec2="Regulator: Internal (series-specific)"
+                      data-part-spec3="Includes: Pulley where applicable"
+                      data-part-spec4="Core: Core charge may apply"
+                      data-part-desc="Professionally remanufactured alternator—restores charging performance for modern electronics loads. Verify connector pinout against your vehicle."
                       ><span class="far fa-eye"></span>Details</a
                     >
                   </div>
@@ -1732,34 +3329,54 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
               <div class="car-item wow fadeInUp" data-wow-delay=".50s">
                 <div class="car-img">
-                  <span class="car-status status-2">New</span>
-                  <img src="motob/assets/img/car/06.jpg" alt />
+                  <span class="car-status status-2">In Stock</span>
+                  <img
+                    src="motob/assets/img/car/06.jpg"
+                    alt="Timing belt kit with water pump"
+                  />
                   <div class="car-btns">
-                    <a href="#"><i class="far fa-heart"></i></a>
-                    <a href="#"><i class="far fa-arrows-repeat"></i></a>
+                    <a href="shop-cart.html" title="Add to cart"
+                      ><i class="far fa-shopping-cart"></i
+                    ></a>
+                    <a href="contact.html" title="Request quote"
+                      ><i class="far fa-envelope"></i
+                    ></a>
                   </div>
                 </div>
                 <div class="car-content">
                   <div class="car-top">
-                    <h4><a href="#">White Nissan Car</a></h4>
+                    <h4>Timing Belt Kit + Water Pump</h4>
                     <div class="car-rate">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
-                      <span>5.0 (58.5k Review)</span>
+                      <span>4.8 (74 reviews)</span>
                     </div>
                   </div>
                   <ul class="car-list">
-                    <li><i class="far fa-steering-wheel"></i>Automatic</li>
-                    <li><i class="far fa-road"></i>10.15km / 1-litre</li>
-                    <li><i class="far fa-car"></i>Model: 2024</li>
-                    <li><i class="far fa-gas-pump"></i>Hybrid</li>
+                    <li><i class="far fa-barcode"></i>SKU: PT-TBK-WP-KIT</li>
+                    <li><i class="fas fa-cogs"></i>Belt, rollers, tensioner</li>
+                    <li><i class="far fa-fan"></i>Water pump included</li>
+                    <li><i class="fas fa-wrench"></i>Pro install advised</li>
                   </ul>
                   <div class="car-footer">
-                    <span class="car-price">$34,540</span>
-                    <a href="#" class="theme-btn"
+                    <span class="car-price">$156.00</span>
+                    <a
+                      href="#"
+                      class="theme-btn pamtech-part-details"
+                      data-bs-toggle="modal"
+                      data-bs-target="#pamtechPartDetailModal"
+                      data-part-title="Timing Belt Kit + Water Pump"
+                      data-part-sku="PT-TBK-WP-KIT"
+                      data-part-price="$156.00"
+                      data-part-img="motob/assets/img/car/06.jpg"
+                      data-part-spec1="Kit: Belt, idlers, tensioner, seals"
+                      data-part-spec2="Pump: Metal impeller (kit dependent)"
+                      data-part-spec3="Interval: Follow OEM schedule"
+                      data-part-spec4="Coolant: Replace with belt service"
+                      data-part-desc="Complete timing service bundle to reduce comebacks—ideal when the water pump is driven by the timing belt."
                       ><span class="far fa-eye"></span>Details</a
                     >
                   </div>
@@ -1769,33 +3386,53 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
               <div class="car-item wow fadeInUp" data-wow-delay=".75s">
                 <div class="car-img">
-                  <img src="motob/assets/img/car/07.jpg" alt />
+                  <img
+                    src="motob/assets/img/car/07.jpg"
+                    alt="Front shock absorber pair"
+                  />
                   <div class="car-btns">
-                    <a href="#"><i class="far fa-heart"></i></a>
-                    <a href="#"><i class="far fa-arrows-repeat"></i></a>
+                    <a href="shop-cart.html" title="Add to cart"
+                      ><i class="far fa-shopping-cart"></i
+                    ></a>
+                    <a href="contact.html" title="Request quote"
+                      ><i class="far fa-envelope"></i
+                    ></a>
                   </div>
                 </div>
                 <div class="car-content">
                   <div class="car-top">
-                    <h4><a href="#">Mercedes Benz Suv</a></h4>
+                    <h4>Shock Absorbers (Front Pair)</h4>
                     <div class="car-rate">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
-                      <span>5.0 (58.5k Review)</span>
+                      <span>4.8 (128 reviews)</span>
                     </div>
                   </div>
                   <ul class="car-list">
-                    <li><i class="far fa-steering-wheel"></i>Automatic</li>
-                    <li><i class="far fa-road"></i>10.15km / 1-litre</li>
-                    <li><i class="far fa-car"></i>Model: 2024</li>
-                    <li><i class="far fa-gas-pump"></i>Hybrid</li>
+                    <li><i class="far fa-barcode"></i>SKU: PT-SHK-F-PR</li>
+                    <li><i class="fas fa-arrows-alt-v"></i>Twin-tube gas</li>
+                    <li><i class="far fa-car"></i>Left + right included</li>
+                    <li><i class="far fa-road"></i>Improved body control</li>
                   </ul>
                   <div class="car-footer">
-                    <span class="car-price">$75,820</span>
-                    <a href="#" class="theme-btn"
+                    <span class="car-price">$210.00</span>
+                    <a
+                      href="#"
+                      class="theme-btn pamtech-part-details"
+                      data-bs-toggle="modal"
+                      data-bs-target="#pamtechPartDetailModal"
+                      data-part-title="Shock Absorbers (Front Pair)"
+                      data-part-sku="PT-SHK-F-PR"
+                      data-part-price="$210.00"
+                      data-part-img="motob/assets/img/car/07.jpg"
+                      data-part-spec1="Position: Front left &amp; right"
+                      data-part-spec2="Type: Gas-charged twin tube"
+                      data-part-spec3="Mounting: OE-style bushings"
+                      data-part-spec4="Alignment: Recommended after install"
+                      data-part-desc="Restores ride height consistency and reduces nose dive under braking. Replace in pairs for balanced damping."
                       ><span class="far fa-eye"></span>Details</a
                     >
                   </div>
@@ -1805,33 +3442,53 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
               <div class="car-item wow fadeInUp" data-wow-delay="1s">
                 <div class="car-img">
-                  <img src="motob/assets/img/car/08.jpg" alt />
+                  <img
+                    src="motob/assets/img/car/08.jpg"
+                    alt="12V AGM car battery 70Ah"
+                  />
                   <div class="car-btns">
-                    <a href="#"><i class="far fa-heart"></i></a>
-                    <a href="#"><i class="far fa-arrows-repeat"></i></a>
+                    <a href="shop-cart.html" title="Add to cart"
+                      ><i class="far fa-shopping-cart"></i
+                    ></a>
+                    <a href="contact.html" title="Request quote"
+                      ><i class="far fa-envelope"></i
+                    ></a>
                   </div>
                 </div>
                 <div class="car-content">
                   <div class="car-top">
-                    <h4><a href="#">Red Hyundai Car</a></h4>
+                    <h4>Battery 12V 70Ah AGM</h4>
                     <div class="car-rate">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
-                      <span>5.0 (58.5k Review)</span>
+                      <span>4.9 (502 reviews)</span>
                     </div>
                   </div>
                   <ul class="car-list">
-                    <li><i class="far fa-steering-wheel"></i>Automatic</li>
-                    <li><i class="far fa-road"></i>10.15km / 1-litre</li>
-                    <li><i class="far fa-car"></i>Model: 2024</li>
-                    <li><i class="far fa-gas-pump"></i>Hybrid</li>
+                    <li><i class="far fa-barcode"></i>SKU: PT-BAT-12V70-AGM</li>
+                    <li><i class="far fa-battery-full"></i>AGM deep-cycle capable</li>
+                    <li><i class="far fa-bolt"></i>CCA per label</li>
+                    <li><i class="fas fa-car-battery"></i>Start-stop compatible</li>
                   </ul>
                   <div class="car-footer">
-                    <span class="car-price">$25,620</span>
-                    <a href="#" class="theme-btn"
+                    <span class="car-price">$128.00</span>
+                    <a
+                      href="#"
+                      class="theme-btn pamtech-part-details"
+                      data-bs-toggle="modal"
+                      data-bs-target="#pamtechPartDetailModal"
+                      data-part-title="Battery 12V 70Ah AGM"
+                      data-part-sku="PT-BAT-12V70-AGM"
+                      data-part-price="$128.00"
+                      data-part-img="motob/assets/img/car/08.jpg"
+                      data-part-spec1="Technology: AGM (absorbent glass mat)"
+                      data-part-spec2="Capacity: 70 Ah (20 hr rate)"
+                      data-part-spec3="Polarity: Verify terminal layout"
+                      data-part-spec4="Registration: May be required (vehicles)"
+                      data-part-desc="Reliable starting power for vehicles with high electrical demand. AGM construction resists vibration and supports advanced charging profiles."
                       ><span class="far fa-eye"></span>Details</a
                     >
                   </div>
@@ -1840,9 +3497,67 @@
             </div>
           </div>
           <div class="text-center mt-4">
-            <a href="#" class="theme-btn"
-              >Load More <i class="far fa-arrow-rotate-right"></i>
+            <a href="shop.html" class="theme-btn"
+              >View All Parts <i class="far fa-arrow-right-long"></i>
             </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="modal fade"
+        id="pamtechPartDetailModal"
+        tabindex="-1"
+        aria-labelledby="pamtechPartDetailModalLabel"
+        aria-hidden="true"
+      >
+        <div
+          class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+        >
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="pamtechPartDetailModalLabel">
+                Product details
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 align-items-start">
+                <div class="col-md-5">
+                  <img
+                    id="pamtech-modal-img"
+                    src="motob/assets/img/car/01.jpg"
+                    class="img-fluid rounded"
+                    alt=""
+                  />
+                </div>
+                <div class="col-md-7">
+                  <p class="text-muted mb-1 small" id="pamtech-modal-sku"></p>
+                  <h4 class="mb-2" id="pamtech-modal-title"></h4>
+                  <p class="car-price mb-3" id="pamtech-modal-price"></p>
+                  <p id="pamtech-modal-desc" class="mb-3"></p>
+                  <ul class="list-unstyled small mb-0" id="pamtech-modal-specs">
+                    <li id="pamtech-modal-spec-1"></li>
+                    <li id="pamtech-modal-spec-2"></li>
+                    <li id="pamtech-modal-spec-3"></li>
+                    <li id="pamtech-modal-spec-4"></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <a href="contact.html" class="theme-btn theme-btn2"
+                >Request quote<i class="fas fa-arrow-right-long"></i
+              ></a>
+              <a href="shop-cart.html" class="theme-btn"
+                >Add to cart<i class="fas fa-arrow-right-long"></i
+              ></a>
+            </div>
           </div>
         </div>
       </div>
@@ -2106,189 +3821,329 @@
         </div>
       </div>
 
-      <div class="car-dealer pb-120">
+      <div class="pamtech-featured-properties pb-120">
         <div class="container">
           <div class="row">
-            <div class="col-lg-6 mx-auto">
+            <div class="col-lg-8 mx-auto">
               <div class="site-heading text-center">
                 <span class="site-title-tagline"
-                  ><i class="flaticon-drive"></i> Car Dealers</span
+                  ><i class="flaticon-drive"></i> Pamtech Real Estate</span
                 >
                 <h2 class="site-title">
-                  Best Dealers In <span>Your City</span>
+                  Featured <span>Properties</span> — homes &amp; investments
                 </h2>
+                <p class="text-muted mx-auto" style="max-width: 36rem">
+                  Browse hand-picked listings with photo galleries and video
+                  walk-throughs. Tap play to watch the tour without leaving the
+                  page.
+                </p>
                 <div class="heading-divider"></div>
               </div>
             </div>
           </div>
-          <div class="row">
+          <div class="row g-4">
             <div class="col-md-6 col-lg-3">
-              <div class="dealer-item wow fadeInUp" data-wow-delay=".25s">
-                <div class="dealer-img">
-                  <span class="dealer-listing">25 Listing</span>
-                  <img src="motob/assets/img/dealer/01.png" alt />
+              <article class="pamtech-property-card pamtech-property-card--image wow fadeInUp">
+                <a href="#" class="pamtech-property-card__figure">
+                  <img
+                    src="motob/assets/img/blog/01.jpg"
+                    alt="Modern duplex exterior in Lekki"
+                  />
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--sale"
+                    >For sale</span
+                  >
+                </a>
+                <div class="pamtech-property-card__body">
+                  <h4 class="pamtech-property-card__title">
+                    <a href="#">Contemporary 5-bed duplex</a>
+                  </h4>
+                  <p class="pamtech-property-card__meta">
+                    <i class="far fa-location-dot" aria-hidden="true"></i>
+                    <span>Lekki Phase 1, Lagos</span>
+                  </p>
+                  <p class="pamtech-property-card__price">₦285,000,000</p>
                 </div>
-                <div class="dealer-content">
-                  <h4><a href="#">Automotive Gear</a></h4>
-                  <ul>
-                    <li>
-                      <i class="far fa-location-dot"></i> 25/B Milford Road, New
-                      York
-                    </li>
-                    <li>
-                      <i class="far fa-phone"></i>
-                      <a href="tel:+21236547898">+2 123 654 7898</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+              </article>
             </div>
             <div class="col-md-6 col-lg-3">
-              <div class="dealer-item wow fadeInUp" data-wow-delay=".50s">
-                <div class="dealer-img">
-                  <span class="dealer-listing">35 Listing</span>
-                  <img src="motob/assets/img/dealer/02.png" alt />
+              <article class="pamtech-property-card pamtech-property-card--image wow fadeInUp" data-wow-delay=".15s">
+                <a href="#" class="pamtech-property-card__figure">
+                  <img
+                    src="motob/assets/img/blog/02.jpg"
+                    alt="Waterfront apartment building Victoria Island"
+                  />
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--rent"
+                    >For rent</span
+                  >
+                </a>
+                <div class="pamtech-property-card__body">
+                  <h4 class="pamtech-property-card__title">
+                    <a href="#">Waterfront 3-bed apartment</a>
+                  </h4>
+                  <p class="pamtech-property-card__meta">
+                    <i class="far fa-location-dot" aria-hidden="true"></i>
+                    <span>Victoria Island, Lagos</span>
+                  </p>
+                  <p class="pamtech-property-card__price">₦12,500,000 / year</p>
                 </div>
-                <div class="dealer-content">
-                  <h4><a href="#">Keithson Car</a></h4>
-                  <ul>
-                    <li>
-                      <i class="far fa-location-dot"></i> 25/B Milford Road, New
-                      York
-                    </li>
-                    <li>
-                      <i class="far fa-phone"></i>
-                      <a href="tel:+21236547898">+2 123 654 7898</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+              </article>
             </div>
             <div class="col-md-6 col-lg-3">
-              <div class="dealer-item wow fadeInUp" data-wow-delay=".75s">
-                <div class="dealer-img">
-                  <span class="dealer-listing">15 Listing</span>
-                  <img src="motob/assets/img/dealer/03.png" alt />
+              <article
+                class="pamtech-property-card pamtech-property-card--video wow fadeInUp"
+                data-wow-delay=".25s"
+              >
+                <div class="pamtech-property-card__media">
+                  <img
+                    class="pamtech-property-card__poster"
+                    src="motob/assets/img/video/01.jpg"
+                    alt="Video preview: Ikoyi penthouse tour"
+                  />
+                  <video
+                    class="pamtech-property-card__video"
+                    playsinline
+                    preload="metadata"
+                    poster="motob/assets/img/video/01.jpg"
+                  >
+                    <source
+                      src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--clip"
+                    >Video tour</span
+                  >
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--sale pamtech-property-card__badge--br"
+                    >For sale</span
+                  >
+                  <button
+                    type="button"
+                    class="pamtech-property-play"
+                    aria-label="Play penthouse video tour"
+                  >
+                    <span class="pamtech-property-play__ring" aria-hidden="true"></span>
+                    <span class="pamtech-property-play__icon" aria-hidden="true"
+                      ><i class="fas fa-play"></i
+                    ></span>
+                  </button>
                 </div>
-                <div class="dealer-content">
-                  <h4><a href="#">Superious Automotive</a></h4>
-                  <ul>
-                    <li>
-                      <i class="far fa-location-dot"></i> 25/B Milford Road, New
-                      York
-                    </li>
-                    <li>
-                      <i class="far fa-phone"></i>
-                      <a href="tel:+21236547898">+2 123 654 7898</a>
-                    </li>
-                  </ul>
+                <div class="pamtech-property-card__body">
+                  <h4 class="pamtech-property-card__title">
+                    <a href="#">Skyline penthouse — Ikoyi</a>
+                  </h4>
+                  <p class="pamtech-property-card__meta">
+                    <i class="far fa-location-dot" aria-hidden="true"></i>
+                    <span>Ikoyi, Lagos</span>
+                  </p>
+                  <p class="pamtech-property-card__price">₦620,000,000</p>
+                  <p class="pamtech-property-card__hint">
+                    Sample clip — replace MP4 with your listing reel.
+                  </p>
                 </div>
-              </div>
+              </article>
             </div>
             <div class="col-md-6 col-lg-3">
-              <div class="dealer-item wow fadeInUp" data-wow-delay="1s">
-                <div class="dealer-img">
-                  <span class="dealer-listing">20 Listing</span>
-                  <img src="motob/assets/img/dealer/04.png" alt />
+              <article class="pamtech-property-card pamtech-property-card--image wow fadeInUp" data-wow-delay=".35s">
+                <a href="#" class="pamtech-property-card__figure">
+                  <img
+                    src="motob/assets/img/blog/03.jpg"
+                    alt="Family home with garden"
+                  />
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--sale"
+                    >For sale</span
+                  >
+                </a>
+                <div class="pamtech-property-card__body">
+                  <h4 class="pamtech-property-card__title">
+                    <a href="#">Gated 4-bed with study</a>
+                  </h4>
+                  <p class="pamtech-property-card__meta">
+                    <i class="far fa-location-dot" aria-hidden="true"></i>
+                    <span>Ajah, Lagos</span>
+                  </p>
+                  <p class="pamtech-property-card__price">₦92,000,000</p>
                 </div>
-                <div class="dealer-content">
-                  <h4><a href="#">Racing Gear Car</a></h4>
-                  <ul>
-                    <li>
-                      <i class="far fa-location-dot"></i> 25/B Milford Road, New
-                      York
-                    </li>
-                    <li>
-                      <i class="far fa-phone"></i>
-                      <a href="tel:+21236547898">+2 123 654 7898</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+              </article>
             </div>
             <div class="col-md-6 col-lg-3">
-              <div class="dealer-item wow fadeInUp" data-wow-delay=".25s">
-                <div class="dealer-img">
-                  <span class="dealer-listing">19 Listing</span>
-                  <img src="motob/assets/img/dealer/05.png" alt />
+              <article class="pamtech-property-card pamtech-property-card--image wow fadeInUp" data-wow-delay=".2s">
+                <a href="#" class="pamtech-property-card__figure">
+                  <img
+                    src="motob/assets/img/blog/01.jpg"
+                    alt="Terrace homes Port Harcourt"
+                  />
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--sale"
+                    >For sale</span
+                  >
+                </a>
+                <div class="pamtech-property-card__body">
+                  <h4 class="pamtech-property-card__title">
+                    <a href="#">New-build terrace units</a>
+                  </h4>
+                  <p class="pamtech-property-card__meta">
+                    <i class="far fa-location-dot" aria-hidden="true"></i>
+                    <span>G.R.A, Port Harcourt</span>
+                  </p>
+                  <p class="pamtech-property-card__price">₦48,500,000</p>
                 </div>
-                <div class="dealer-content">
-                  <h4><a href="#">Car Showromio</a></h4>
-                  <ul>
-                    <li>
-                      <i class="far fa-location-dot"></i> 25/B Milford Road, New
-                      York
-                    </li>
-                    <li>
-                      <i class="far fa-phone"></i>
-                      <a href="tel:+21236547898">+2 123 654 7898</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+              </article>
             </div>
             <div class="col-md-6 col-lg-3">
-              <div class="dealer-item wow fadeInUp" data-wow-delay=".50s">
-                <div class="dealer-img">
-                  <span class="dealer-listing">40 Listing</span>
-                  <img src="motob/assets/img/dealer/06.png" alt />
+              <article
+                class="pamtech-property-card pamtech-property-card--video wow fadeInUp"
+                data-wow-delay=".3s"
+              >
+                <div class="pamtech-property-card__media">
+                  <img
+                    class="pamtech-property-card__poster"
+                    src="motob/assets/img/blog/02.jpg"
+                    alt="Video preview: Lekki duplex walk-through"
+                  />
+                  <video
+                    class="pamtech-property-card__video"
+                    playsinline
+                    preload="metadata"
+                    poster="motob/assets/img/blog/02.jpg"
+                  >
+                    <source
+                      src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--clip"
+                    >Video tour</span
+                  >
+                  <button
+                    type="button"
+                    class="pamtech-property-play"
+                    aria-label="Play Lekki duplex video tour"
+                  >
+                    <span class="pamtech-property-play__ring" aria-hidden="true"></span>
+                    <span class="pamtech-property-play__icon" aria-hidden="true"
+                      ><i class="fas fa-play"></i
+                    ></span>
+                  </button>
                 </div>
-                <div class="dealer-content">
-                  <h4><a href="#">Fastspeedio Car</a></h4>
-                  <ul>
-                    <li>
-                      <i class="far fa-location-dot"></i> 25/B Milford Road, New
-                      York
-                    </li>
-                    <li>
-                      <i class="far fa-phone"></i>
-                      <a href="tel:+21236547898">+2 123 654 7898</a>
-                    </li>
-                  </ul>
+                <div class="pamtech-property-card__body">
+                  <h4 class="pamtech-property-card__title">
+                    <a href="#">Corner duplex + BQ</a>
+                  </h4>
+                  <p class="pamtech-property-card__meta">
+                    <i class="far fa-location-dot" aria-hidden="true"></i>
+                    <span>Lekki II, Lagos</span>
+                  </p>
+                  <p class="pamtech-property-card__price">₦198,000,000</p>
                 </div>
-              </div>
+              </article>
             </div>
             <div class="col-md-6 col-lg-3">
-              <div class="dealer-item wow fadeInUp" data-wow-delay=".75s">
-                <div class="dealer-img">
-                  <span class="dealer-listing">59 Listing</span>
-                  <img src="motob/assets/img/dealer/07.png" alt />
+              <article
+                class="pamtech-property-card pamtech-property-card--video wow fadeInUp"
+                data-wow-delay=".4s"
+              >
+                <div class="pamtech-property-card__media">
+                  <img
+                    class="pamtech-property-card__poster"
+                    src="motob/assets/img/blog/03.jpg"
+                    alt="Video preview: Abuja property"
+                  />
+                  <video
+                    class="pamtech-property-card__video"
+                    playsinline
+                    preload="metadata"
+                    poster="motob/assets/img/blog/03.jpg"
+                  >
+                    <source
+                      src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--clip"
+                    >Video tour</span
+                  >
+                  <button
+                    type="button"
+                    class="pamtech-property-play"
+                    aria-label="Play Abuja home video tour"
+                  >
+                    <span class="pamtech-property-play__ring" aria-hidden="true"></span>
+                    <span class="pamtech-property-play__icon" aria-hidden="true"
+                      ><i class="fas fa-play"></i
+                    ></span>
+                  </button>
                 </div>
-                <div class="dealer-content">
-                  <h4><a href="#">Star AutoMall</a></h4>
-                  <ul>
-                    <li>
-                      <i class="far fa-location-dot"></i> 25/B Milford Road, New
-                      York
-                    </li>
-                    <li>
-                      <i class="far fa-phone"></i>
-                      <a href="tel:+21236547898">+2 123 654 7898</a>
-                    </li>
-                  </ul>
+                <div class="pamtech-property-card__body">
+                  <h4 class="pamtech-property-card__title">
+                    <a href="#">Maitama 6-bed villa</a>
+                  </h4>
+                  <p class="pamtech-property-card__meta">
+                    <i class="far fa-location-dot" aria-hidden="true"></i>
+                    <span>Maitama, Abuja</span>
+                  </p>
+                  <p class="pamtech-property-card__price">₦950,000,000</p>
                 </div>
-              </div>
+              </article>
             </div>
             <div class="col-md-6 col-lg-3">
-              <div class="dealer-item wow fadeInUp" data-wow-delay="1s">
-                <div class="dealer-img">
-                  <span class="dealer-listing">28 Listing</span>
-                  <img src="motob/assets/img/dealer/08.png" alt />
+              <article
+                class="pamtech-property-card pamtech-property-card--video wow fadeInUp"
+                data-wow-delay=".5s"
+              >
+                <div class="pamtech-property-card__media">
+                  <img
+                    class="pamtech-property-card__poster"
+                    src="motob/assets/img/blog/01.jpg"
+                    alt="Video preview: Ikeja commercial space"
+                  />
+                  <video
+                    class="pamtech-property-card__video"
+                    playsinline
+                    preload="metadata"
+                    poster="motob/assets/img/blog/01.jpg"
+                  >
+                    <source
+                      src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--clip"
+                    >Video tour</span
+                  >
+                  <span
+                    class="pamtech-property-card__badge pamtech-property-card__badge--rent pamtech-property-card__badge--br"
+                    >Lease</span
+                  >
+                  <button
+                    type="button"
+                    class="pamtech-property-play"
+                    aria-label="Play Ikeja commercial walk-through"
+                  >
+                    <span class="pamtech-property-play__ring" aria-hidden="true"></span>
+                    <span class="pamtech-property-play__icon" aria-hidden="true"
+                      ><i class="fas fa-play"></i
+                    ></span>
+                  </button>
                 </div>
-                <div class="dealer-content">
-                  <h4><a href="#">Superspeed Auto</a></h4>
-                  <ul>
-                    <li>
-                      <i class="far fa-location-dot"></i> 25/B Milford Road, New
-                      York
-                    </li>
-                    <li>
-                      <i class="far fa-phone"></i>
-                      <a href="tel:+21236547898">+2 123 654 7898</a>
-                    </li>
-                  </ul>
+                <div class="pamtech-property-card__body">
+                  <h4 class="pamtech-property-card__title">
+                    <a href="#">Grade-A office floorplate</a>
+                  </h4>
+                  <p class="pamtech-property-card__meta">
+                    <i class="far fa-location-dot" aria-hidden="true"></i>
+                    <span>Ikeja G.R.A, Lagos</span>
+                  </p>
+                  <p class="pamtech-property-card__price">₦8,200 / m² / annum</p>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </div>
@@ -2660,46 +4515,113 @@
         </div>
       </div>
 
-      <div class="download-area mb-120">
+      <div class="download-area download-area--pamtech mb-120">
         <div class="container">
-          <div class="download-wrapper">
-            <div class="row">
-              <div class="col-lg-6">
-                <div class="download-content">
-                  <div class="site-heading mb-4">
-                    <span class="site-title-tagline justify-content-start">
-                      <i class="flaticon-drive"></i> Get Our App
-                    </span>
-                    <h2 class="site-title mb-10">
-                      Download <span>Our Pamtech</span> App For Free
-                    </h2>
-                    <p>
-                      There are many variations of passages available but the
-                      majority have suffered in some form going to use a passage
-                      by injected humour.
+          <div class="download-wrapper download-pamtech">
+            <div class="download-pamtech__inner">
+              <div class="row align-items-center g-4 g-xl-5">
+                <div class="col-lg-6 order-2 order-lg-1">
+                  <div class="download-content">
+                    <div class="download-pamtech__badges" aria-hidden="false">
+                      <span class="download-pamtech__badge"
+                        ><i class="fas fa-download" aria-hidden="true"></i>
+                        Free to install</span
+                      >
+                      <span class="download-pamtech__badge"
+                        ><i class="fas fa-bolt" aria-hidden="true"></i> Fast
+                        reorder</span
+                      >
+                      <span class="download-pamtech__badge"
+                        ><i class="fas fa-shield-check" aria-hidden="true"></i>
+                        Secure</span
+                      >
+                    </div>
+                    <div class="site-heading mb-3">
+                      <span class="site-title-tagline justify-content-start">
+                        <i class="flaticon-drive" aria-hidden="true"></i> Pamtech
+                        mobile
+                      </span>
+                      <h2 class="site-title mb-3">
+                        Get the app — shop parts <span>in seconds</span>
+                      </h2>
+                      <p class="download-pamtech__lead">
+                        Order genuine and aftermarket auto parts on the go,
+                        track shipments, and catch promotions before they are
+                        gone. Built for drivers, workshops, and fleet managers
+                        who need Pamtech at their fingertips.
+                      </p>
+                    </div>
+                    <ul class="download-pamtech__features list-unstyled">
+                      <li>
+                        <i class="fas fa-check-circle" aria-hidden="true"></i
+                        ><span
+                          >Search Toyota, Mercedes-Benz, and more by part name
+                          or vehicle.</span
+                        >
+                      </li>
+                      <li>
+                        <i class="fas fa-check-circle" aria-hidden="true"></i
+                        ><span
+                          >Save carts and reorder filters, brakes, and fluids
+                          with one tap.</span
+                        >
+                      </li>
+                      <li>
+                        <i class="fas fa-check-circle" aria-hidden="true"></i
+                        ><span
+                          >Alerts for price drops and restocks on the lines you
+                          buy most.</span
+                        >
+                      </li>
+                    </ul>
+                    <div class="download-btn download-pamtech__stores">
+                      <a
+                        href="#"
+                        class="pamtech-store-link pamtech-store-link--play"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        aria-label="Get Pamtech on Google Play"
+                      >
+                        <i
+                          class="fab fa-google-play"
+                          aria-hidden="true"
+                        ></i>
+                        <div class="download-btn-content">
+                          <span>Get it on</span>
+                          <strong>Google Play</strong>
+                        </div>
+                      </a>
+                      <a
+                        href="#"
+                        class="pamtech-store-link pamtech-store-link--apple"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        aria-label="Download Pamtech on the App Store"
+                      >
+                        <i class="fab fa-app-store" aria-hidden="true"></i>
+                        <div class="download-btn-content">
+                          <span>Download on the</span>
+                          <strong>App Store</strong>
+                        </div>
+                      </a>
+                    </div>
+                    <p class="download-pamtech__note">
+                      Links go live when your listings are published on each
+                      store.
                     </p>
                   </div>
-                  <div class="download-btn">
-                    <a href="#">
-                      <i class="fab fa-google-play"></i>
-                      <div class="download-btn-content">
-                        <span>Get It On</span>
-                        <strong>Google Play</strong>
-                      </div>
-                    </a>
-                    <a href="#">
-                      <i class="fab fa-app-store"></i>
-                      <div class="download-btn-content">
-                        <span>Get It On</span>
-                        <strong>App Store</strong>
-                      </div>
-                    </a>
+                </div>
+                <div class="col-lg-6 order-1 order-lg-2">
+                  <div class="download-pamtech__phone-wrap">
+                    <div class="download-img download-pamtech__phone">
+                      <img
+                        src="motob/assets/img/download/01.png"
+                        alt="Pamtech app preview on a smartphone"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="download-img">
-              <img src="motob/assets/img/download/01.png" alt />
             </div>
           </div>
         </div>
@@ -2886,6 +4808,142 @@
     <script src="motob/assets/js/wow.min.js"></script>
     <script src="motob/assets/js/main.js"></script>
     <script>
+      (function () {
+        var modalEl = document.getElementById("pamtechPartDetailModal");
+        if (!modalEl) return;
+        modalEl.addEventListener("show.bs.modal", function (event) {
+          var btn = event.relatedTarget;
+          if (!btn || !btn.classList.contains("pamtech-part-details")) return;
+          var title = btn.getAttribute("data-part-title") || "";
+          var sku = btn.getAttribute("data-part-sku") || "";
+          var price = btn.getAttribute("data-part-price") || "";
+          var desc = btn.getAttribute("data-part-desc") || "";
+          var img = btn.getAttribute("data-part-img") || "";
+          document.getElementById("pamtech-modal-title").textContent = title;
+          document.getElementById("pamtech-modal-sku").textContent = sku
+            ? "SKU: " + sku
+            : "";
+          document.getElementById("pamtech-modal-price").textContent = price;
+          document.getElementById("pamtech-modal-desc").textContent = desc;
+          var imgEl = document.getElementById("pamtech-modal-img");
+          imgEl.src = img || "motob/assets/img/car/01.jpg";
+          imgEl.alt = title;
+          for (var i = 1; i <= 4; i++) {
+            var line = btn.getAttribute("data-part-spec" + i) || "";
+            var li = document.getElementById("pamtech-modal-spec-" + i);
+            if (li) li.textContent = line ? "• " + line : "";
+          }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var STORAGE_PROMO = "pamtech_visit_promo_seen";
+        var STORAGE_COOKIE = "pamtech_cookie_consent";
+        var promo = document.getElementById("pamtech-visit-promo");
+        var cookieEl = document.getElementById("pamtech-cookie-consent");
+        var closeBtn = document.getElementById("pamtech-promo-close");
+        var dismissBtn = document.getElementById("pamtech-promo-dismiss");
+        var cookieAccept = document.getElementById("pamtech-cookie-accept");
+        var cookieEssential = document.getElementById("pamtech-cookie-essential");
+
+        function hideCookie() {
+          if (!cookieEl) return;
+          cookieEl.classList.remove("pamtech-cookie-banner--visible");
+          setTimeout(function () {
+            cookieEl.hidden = true;
+          }, 420);
+        }
+
+        function showCookieIfNeeded() {
+          if (!cookieEl) return;
+          try {
+            if (localStorage.getItem(STORAGE_COOKIE)) return;
+          } catch (e) {}
+          cookieEl.hidden = false;
+          requestAnimationFrame(function () {
+            cookieEl.classList.add("pamtech-cookie-banner--visible");
+          });
+        }
+
+        function closePromo() {
+          if (!promo) {
+            showCookieIfNeeded();
+            return;
+          }
+          promo.classList.remove("pamtech-promo--visible");
+          document.body.classList.remove("pamtech-promo-open");
+          try {
+            sessionStorage.setItem(STORAGE_PROMO, "1");
+          } catch (e) {}
+          setTimeout(function () {
+            promo.hidden = true;
+            showCookieIfNeeded();
+          }, 450);
+        }
+
+        function openPromo() {
+          try {
+            if (sessionStorage.getItem(STORAGE_PROMO)) {
+              showCookieIfNeeded();
+              return;
+            }
+          } catch (e) {}
+          if (!promo) {
+            showCookieIfNeeded();
+            return;
+          }
+          promo.hidden = false;
+          document.body.classList.add("pamtech-promo-open");
+          requestAnimationFrame(function () {
+            promo.classList.add("pamtech-promo--visible");
+            if (closeBtn) closeBtn.focus();
+          });
+        }
+
+        function onCookieChoice(value) {
+          try {
+            localStorage.setItem(STORAGE_COOKIE, value);
+          } catch (e) {}
+          hideCookie();
+        }
+
+        if (closeBtn) closeBtn.addEventListener("click", closePromo);
+        if (dismissBtn) dismissBtn.addEventListener("click", closePromo);
+        if (cookieAccept)
+          cookieAccept.addEventListener("click", function () {
+            onCookieChoice("all");
+          });
+        if (cookieEssential)
+          cookieEssential.addEventListener("click", function () {
+            onCookieChoice("essential");
+          });
+
+        if (promo) {
+          promo.addEventListener("click", function (e) {
+            if (e.target.classList.contains("pamtech-promo__backdrop")) {
+              closePromo();
+            }
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (
+            e.key === "Escape" &&
+            promo &&
+            !promo.hidden &&
+            promo.classList.contains("pamtech-promo--visible")
+          ) {
+            closePromo();
+          }
+        });
+
+        window.addEventListener("load", function () {
+          setTimeout(openPromo, 720);
+        });
+      })();
+    </script>
+    <script>
       if (typeof WOW !== "undefined") {
         new WOW().init();
       }
@@ -2895,31 +4953,31 @@
 
         var slides = [
           {
-            sub: "Genuine Parts · Trusted Brands",
+            sub: "Real Estate · Pamtech",
             titleHtml:
-              'Parts & Service You Can <span class="hero-title-accent">Trust</span>',
+              'Property Solutions You Can <span class="hero-title-accent">Trust</span>',
             desc:
-              "Pamtech Auto Parts delivers quality automotive components—filters, brakes, electricals, and more—with the reliability you expect on every journey.",
+              "We source, market, and manage residential and commercial properties with clear guidance, transparency, and a focus on long-term value.",
+            primary: { href: "listing-grid.html", label: "View Properties" },
+            secondary: { href: "contact.html", label: "Talk to Us" },
+          },
+          {
+            sub: "Oil & Gas · Pamtech",
+            titleHtml:
+              'Energy Operations Built for <span class="hero-title-accent">Reliability</span>',
+            desc:
+              "We support oil and gas partnerships with safety-first operations, disciplined execution, and supply coordination you can depend on.",
+            primary: { href: "service.html", label: "Our Capabilities" },
+            secondary: { href: "contact.html", label: "Partner With Us" },
+          },
+          {
+            sub: "Auto Parts · Pamtech",
+            titleHtml:
+              'Genuine Parts & Service You Can <span class="hero-title-accent">Trust</span>',
+            desc:
+              "Quality automotive components—filters, brakes, electricals, and more—with reliable sourcing and support for every journey.",
             primary: { href: "inventory-grid.html", label: "Shop Parts" },
             secondary: { href: "about.html", label: "About Pamtech" },
-          },
-          {
-            sub: "Nationwide Coverage",
-            titleHtml:
-              'The Right Fit for <span class="hero-title-accent">Your Vehicle</span>',
-            desc:
-              "Search by make and model, compare options, and get expert help choosing OEM and aftermarket solutions that match your driving needs and budget.",
-            primary: { href: "inventory-list.html", label: "Browse Stock" },
-            secondary: { href: "contact.html", label: "Contact Us" },
-          },
-          {
-            sub: "Built for the Road",
-            titleHtml:
-              'Stay <span class="hero-title-accent">Road-Ready</span>, Every Day',
-            desc:
-              "From routine maintenance to performance upgrades, we keep your fleet or family car moving with dependable parts and fast turnaround.",
-            primary: { href: "inventory-grid.html", label: "View Inventory" },
-            secondary: { href: "service.html", label: "Our Services" },
           },
         ];
 
@@ -3092,6 +5150,48 @@
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(syncHome3Header);
         }
+      })();
+      (function () {
+        document
+          .querySelectorAll(".pamtech-property-card--video")
+          .forEach(function (card) {
+            var btn = card.querySelector(".pamtech-property-play");
+            var video = card.querySelector(".pamtech-property-card__video");
+            if (!btn || !video) return;
+
+            function pauseOthers() {
+              document
+                .querySelectorAll(".pamtech-property-card--video.is-playing")
+                .forEach(function (c) {
+                  if (c === card) return;
+                  var v = c.querySelector(".pamtech-property-card__video");
+                  if (v) {
+                    v.pause();
+                    v.removeAttribute("controls");
+                  }
+                  c.classList.remove("is-playing");
+                });
+            }
+
+            btn.addEventListener("click", function () {
+              pauseOthers();
+              card.classList.add("is-playing");
+              video.setAttribute("controls", "controls");
+              var p = video.play();
+              if (p && typeof p.catch === "function") {
+                p.catch(function () {
+                  card.classList.remove("is-playing");
+                  video.removeAttribute("controls");
+                });
+              }
+            });
+
+            video.addEventListener("ended", function () {
+              card.classList.remove("is-playing");
+              video.removeAttribute("controls");
+              video.currentTime = 0;
+            });
+          });
       })();
     </script>
   </body>
